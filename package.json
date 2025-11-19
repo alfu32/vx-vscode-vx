@@ -2,7 +2,7 @@
   "name": "vx",
   "displayName": "VX Language Support",
   "description": "VX (V Extended) syntax highlighting with embedded V expressions.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "local",
   "repository": {
     "url": "git@github.com:alfu32/vx-vscode-vx.git",

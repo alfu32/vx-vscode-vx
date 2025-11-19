@@ -5,8 +5,6 @@
     { "include": "#vx-selfclose" },
     { "include": "#vx-end" },
     { "include": "#vx-expr" },
-
-    // FALLBACK TO V LANGUAGE
     { "include": "source.v" }
   ],
 
