@@ -1,0 +1,30 @@
+{
+  "name": "vx",
+  "displayName": "VX Language Support",
+  "description": "VX (V Extended) syntax highlighting with embedded V expressions.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.50.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "vx",
+        "aliases": ["VX", "vx"],
+        "extensions": [".vx", ".v"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "vx",
+        "scopeName": "source.vx",
+        "path": "./syntaxes/vx.tmLanguage.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "scopeName": "source.vx",
+  "patterns": [
+    { "include": "#vx-tags" },
+    { "include": "#vx-selfclose" },
+    { "include": "#vx-end" },
+    { "include": "#vx-expr" },
+
+    // FALLBACK TO V LANGUAGE
+    { "include": "source.v" }
+  ],
+
+  "repository": {
+    "vx-tags": {
+      "begin": "<([A-Za-z_][A-Za-z0-9_]*)",
+      "beginCaptures": {
+        "1": { "name": "entity.name.tag.vx" }
+      },
+      "end": ">",
+      "name": "meta.tag.vx.start",
+      "patterns": [
+        {
+          "match": "([A-Za-z_][A-Za-z0-9_-]*)=",
+          "captures": {
+            "1": { "name": "entity.other.attribute-name.vx" }
+          }
+        },
+        { "include": "#vx-attr-values" }
+      ]
+    },
+
+    "vx-selfclose": {
+      "begin": "<([A-Za-z_][A-Za-z0-9_]*)",
+      "beginCaptures": {
+        "1": { "name": "entity.name.tag.vx" }
+      },
+      "end": "/>",
+      "name": "meta.tag.vx.selfclose",
+      "patterns": [
+        {
+          "match": "([A-Za-z_][A-Za-z0-9_-]*)=",
+          "captures": {
+            "1": { "name": "entity.other.attribute-name.vx" }
+          }
+        },
+        { "include": "#vx-attr-values" }
+      ]
+    },
+
+    "vx-end": {
+      "match": "</([A-Za-z_][A-Za-z0-9_]*)>",
+      "captures": {
+        "1": { "name": "entity.name.tag.vx" }
+      },
+      "name": "meta.tag.vx.end"
+    },
+
+    "vx-attr-values": {
+      "patterns": [
+        {
+          "match": "\"[^\"]*\"",
+          "name": "string.quoted.double.vx"
+        },
+        {
+          "begin": "\\{",
+          "end": "\\}",
+          "name": "meta.embedded.expression.vx",
+          "patterns": [
+            { "include": "source.v" }
+          ]
+        }
+      ]
+    },
+
+    "vx-expr": {
+      "begin": "\\{",
+      "end": "\\}",
+      "name": "meta.embedded.expression.vx",
+      "patterns": [
+        { "include": "source.v" }
+      ]
+    }
+  }
+}
