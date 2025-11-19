@@ -4,6 +4,10 @@
   "description": "VX (V Extended) syntax highlighting with embedded V expressions.",
   "version": "0.0.1",
   "publisher": "local",
+  "repository": {
+    "url": "git@github.com:alfu32/vx-vscode-vx.git",
+    "type": "git"
+  },
   "engines": {
     "vscode": "^1.50.0"
   },
