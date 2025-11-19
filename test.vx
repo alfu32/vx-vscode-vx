@@ -10,3 +10,38 @@ fn MyList(props, children) {
     </col>
 }
 
+fn SomeConditional(props,children){
+    return <row>{ if count > 0 {
+            <text positive="true">OK</text>
+        } else {
+            <text positive="false">No</text>
+        }
+    }</row>
+}
+
+fn SomeList(props,children){
+    return <list>
+        { items.map(fn(it) {
+            return <text>{it.name}</text>
+        }) }
+    </list> 
+}
+
+fn Counter() {
+    count, set_count := useState(0)
+
+    return <col gap="1">
+        <text x="1">Count is: { count }</text>
+
+        { if count > 10 {
+            <text fg="red">Too high!</text>
+        } else {
+            <text fg="green">OK</text>
+        } }
+
+        { items.map(fn (it) {
+            return <row><text>{ it }</text></row>
+        }) }
+    </col>
+}
+
